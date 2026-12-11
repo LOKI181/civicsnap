@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+coverage
+playwright-report
+test-results
+
+# Never commit secrets; .env.example is the safe template
+.env
+.env.local
+.env.*
+!.env.example
+
+.vercel
+*.tsbuildinfo
+.DS_Store

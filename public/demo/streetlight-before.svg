@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Before: a streetlight is out over a dark road">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14232b" />
+      <stop offset="1" stop-color="#2b4654" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#night)" />
+  <circle cx="128" cy="96" r="38" fill="#f6f3ea" opacity="0.9" />
+  <circle cx="144" cy="84" r="34" fill="#1a2d37" />
+  <g fill="#0f1c23">
+    <rect x="0" y="170" width="180" height="240" />
+    <rect x="196" y="130" width="150" height="280" />
+    <rect x="366" y="200" width="128" height="210" />
+    <rect x="512" y="118" width="168" height="292" />
+    <rect x="696" y="176" width="104" height="234" />
+  </g>
+  <g fill="#eaa63a" opacity="0.55">
+    <rect x="26" y="204" width="26" height="22" />
+    <rect x="76" y="204" width="26" height="22" />
+    <rect x="26" y="256" width="26" height="22" />
+    <rect x="76" y="256" width="26" height="22" />
+    <rect x="222" y="170" width="24" height="20" />
+    <rect x="270" y="170" width="24" height="20" />
+    <rect x="222" y="216" width="24" height="20" />
+    <rect x="540" y="158" width="26" height="22" />
+    <rect x="590" y="158" width="26" height="22" />
+    <rect x="640" y="158" width="26" height="22" />
+    <rect x="540" y="210" width="26" height="22" />
+    <rect x="590" y="210" width="26" height="22" />
+    <rect x="716" y="212" width="22" height="18" />
+  </g>
+  <rect x="0" y="410" width="800" height="190" fill="#242b2a" />
+  <rect x="0" y="410" width="800" height="12" fill="#1a201f" />
+  <g fill="#f6f3ea" opacity="0.35">
+    <rect x="64" y="500" width="80" height="8" rx="4" />
+    <rect x="210" y="500" width="80" height="8" rx="4" />
+    <rect x="356" y="500" width="80" height="8" rx="4" />
+    <rect x="502" y="500" width="80" height="8" rx="4" />
+    <rect x="648" y="500" width="80" height="8" rx="4" />
+  </g>
+  <g>
+    <rect x="594" y="196" width="16" height="286" rx="5" fill="#5a6663" stroke="#0f1c23" stroke-width="3" />
+    <path d="M602 200c40-4 58-18 66-44" fill="none" stroke="#5a6663" stroke-width="14" stroke-linecap="round" />
+    <rect x="662" y="146" width="64" height="16" rx="7" fill="#45514e" stroke="#0f1c23" stroke-width="3" />
+    <rect x="578" y="478" width="48" height="10" rx="4" fill="#3c4744" />
+  </g>
+  <g stroke="#7a4d09" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <path d="M80 430c-14 22-6 34 4 48m34-48c-14 22-6 34 4 48" />
+  </g>
+  <g transform="translate(28 28)">
+    <rect width="136" height="42" rx="6" fill="#f6f3ea" stroke="#12201d" stroke-width="3" />
+    <text x="15" y="28" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#12201d">
+      BEFORE
+    </text>
+  </g>
+  <text x="772" y="578" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#f6f3ea" opacity="0.55">
+    CivicSnap · demo evidence
+  </text>
+</svg>

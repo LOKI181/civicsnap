@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Before: a broken public bench in a park">
+  <rect width="800" height="600" fill="#e9efe4" />
+  <rect x="0" y="360" width="800" height="240" fill="#b9c9a6" />
+  <path d="M0 442c140-26 260 16 398 4 132-12 260-28 402-2v156H0Z" fill="#a7ba91" />
+  <g fill="#7fa06a">
+    <circle cx="92" cy="330" r="76" />
+    <circle cx="166" cy="306" r="54" />
+    <circle cx="702" cy="330" r="82" />
+    <circle cx="624" cy="302" r="56" />
+  </g>
+  <g fill="#6b4f32">
+    <rect x="84" y="388" width="18" height="82" rx="4" />
+    <rect x="158" y="396" width="14" height="74" rx="4" />
+    <rect x="692" y="390" width="20" height="82" rx="4" />
+  </g>
+  <path d="M240 586c60-46 130-48 198-34 66 14 122 10 182-18" stroke="#c7b99f" stroke-width="46" fill="none" stroke-linecap="round" opacity="0.8" />
+  <g stroke="#12201d" stroke-width="4">
+    <rect x="292" y="352" width="232" height="20" rx="5" fill="#a8763f" />
+    <path d="M318 372l-8 98m28-98 6 98m156-98 8 98m-28-98-4 98" fill="none" stroke-width="10" stroke-linecap="round" />
+    <rect x="296" y="404" width="224" height="16" rx="4" fill="#b58148" />
+    <path d="M322 342l54-16 6 22-52 12Z" fill="#c08c50" />
+    <path d="M450 338l48 10-4 22-50-8Z" fill="#8f6536" />
+  </g>
+  <g stroke="#12201d" stroke-width="3" fill="#d9c7a3">
+    <path d="M424 414l14 8-10 12-12-8Z" />
+    <path d="M382 424l10 10-14 6-4-12Z" />
+  </g>
+  <g fill="#f6f3ea" stroke="#12201d" stroke-width="3">
+    <path d="M498 476h48v24h-48Z" />
+    <circle cx="510" cy="470" r="4" />
+    <circle cx="534" cy="470" r="4" />
+  </g>
+  <g transform="translate(28 28)">
+    <rect width="136" height="42" rx="6" fill="#f6f3ea" stroke="#12201d" stroke-width="3" />
+    <text x="15" y="28" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#12201d">
+      BEFORE
+    </text>
+  </g>
+  <text x="772" y="578" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52625d">
+    CivicSnap · demo evidence
+  </text>
+</svg>

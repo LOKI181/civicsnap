@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Before: a deep pothole on a city road">
+  <rect width="800" height="600" fill="#f6f3ea" />
+  <rect x="0" y="78" width="188" height="190" fill="#e3ddcd" />
+  <rect x="198" y="118" width="150" height="150" fill="#d9d2c0" />
+  <rect x="358" y="58" width="210" height="210" fill="#ece7da" />
+  <rect x="578" y="98" width="222" height="170" fill="#e3ddcd" />
+  <g fill="#c3bba8">
+    <rect x="24" y="112" width="34" height="26" />
+    <rect x="78" y="112" width="34" height="26" />
+    <rect x="132" y="112" width="34" height="26" />
+    <rect x="24" y="164" width="34" height="26" />
+    <rect x="78" y="164" width="34" height="26" />
+    <rect x="132" y="164" width="34" height="26" />
+    <rect x="226" y="150" width="30" height="22" />
+    <rect x="276" y="150" width="30" height="22" />
+    <rect x="226" y="194" width="30" height="22" />
+    <rect x="610" y="130" width="32" height="24" />
+    <rect x="664" y="130" width="32" height="24" />
+    <rect x="718" y="130" width="32" height="24" />
+    <rect x="610" y="180" width="32" height="24" />
+    <rect x="664" y="180" width="32" height="24" />
+    <rect x="718" y="180" width="32" height="24" />
+  </g>
+  <g fill="#b9b19e">
+    <rect x="386" y="92" width="34" height="28" />
+    <rect x="440" y="92" width="34" height="28" />
+    <rect x="494" y="92" width="34" height="28" />
+    <rect x="386" y="144" width="34" height="28" />
+    <rect x="440" y="144" width="34" height="28" />
+    <rect x="494" y="144" width="34" height="28" />
+  </g>
+  <rect x="0" y="262" width="800" height="42" fill="#d9d2c0" />
+  <rect x="0" y="296" width="800" height="10" fill="#bdb4a0" />
+  <rect x="0" y="306" width="800" height="294" fill="#4b5350" />
+  <rect x="0" y="306" width="800" height="12" fill="#3c4341" />
+  <g fill="#f6f3ea" opacity="0.75">
+    <rect x="54" y="492" width="96" height="10" rx="5" />
+    <rect x="218" y="492" width="96" height="10" rx="5" />
+    <rect x="382" y="492" width="96" height="10" rx="5" />
+    <rect x="546" y="492" width="96" height="10" rx="5" />
+    <rect x="710" y="492" width="96" height="10" rx="5" />
+  </g>
+  <path
+    d="M288 414c22-34 94-48 158-34 60 13 105 44 92 73-13 27-88 40-155 25-61-13-108-36-95-64Z"
+    fill="#202826"
+  />
+  <path
+    d="M325 420c18-17 61-25 104-18 39 6 70 22 64 36-6 13-46 22-88 17-42-5-86-21-80-35Z"
+    fill="#2f6f9f"
+  />
+  <path d="M340 423c22-9 49-12 74-8" stroke="#8fc4dc" stroke-width="3" stroke-linecap="round" fill="none" />
+  <path d="M470 418l30-12m-14-4 8 15" stroke="#202826" stroke-width="4" stroke-linecap="round" />
+  <path d="M305 452l-24 20m116 18 27 14" stroke="#202826" stroke-width="4" stroke-linecap="round" />
+  <g transform="translate(104 420)">
+    <path d="M18 0 36 74H0Z" fill="#d96b2b" stroke="#12201d" stroke-width="3" />
+    <path d="M12 30h13l6 16H8Z" fill="#f6f3ea" />
+    <rect x="-9" y="72" width="54" height="7" rx="2" fill="#12201d" />
+  </g>
+  <g transform="translate(28 28)">
+    <rect width="136" height="42" rx="6" fill="#f6f3ea" stroke="#12201d" stroke-width="3" />
+    <text x="15" y="28" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#12201d">
+      BEFORE
+    </text>
+  </g>
+  <text x="772" y="578" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#f6f3ea" opacity="0.65">
+    CivicSnap · demo evidence
+  </text>
+</svg>

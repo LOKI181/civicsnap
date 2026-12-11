@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="After: the pothole is patched with fresh asphalt">
+  <rect width="800" height="600" fill="#f6f3ea" />
+  <rect x="0" y="78" width="188" height="190" fill="#e3ddcd" />
+  <rect x="198" y="118" width="150" height="150" fill="#d9d2c0" />
+  <rect x="358" y="58" width="210" height="210" fill="#ece7da" />
+  <rect x="578" y="98" width="222" height="170" fill="#e3ddcd" />
+  <g fill="#c3bba8">
+    <rect x="24" y="112" width="34" height="26" />
+    <rect x="78" y="112" width="34" height="26" />
+    <rect x="132" y="112" width="34" height="26" />
+    <rect x="24" y="164" width="34" height="26" />
+    <rect x="78" y="164" width="34" height="26" />
+    <rect x="132" y="164" width="34" height="26" />
+    <rect x="226" y="150" width="30" height="22" />
+    <rect x="276" y="150" width="30" height="22" />
+    <rect x="226" y="194" width="30" height="22" />
+    <rect x="610" y="130" width="32" height="24" />
+    <rect x="664" y="130" width="32" height="24" />
+    <rect x="718" y="130" width="32" height="24" />
+    <rect x="610" y="180" width="32" height="24" />
+    <rect x="664" y="180" width="32" height="24" />
+    <rect x="718" y="180" width="32" height="24" />
+  </g>
+  <g fill="#b9b19e">
+    <rect x="386" y="92" width="34" height="28" />
+    <rect x="440" y="92" width="34" height="28" />
+    <rect x="494" y="92" width="34" height="28" />
+    <rect x="386" y="144" width="34" height="28" />
+    <rect x="440" y="144" width="34" height="28" />
+    <rect x="494" y="144" width="34" height="28" />
+  </g>
+  <rect x="0" y="262" width="800" height="42" fill="#d9d2c0" />
+  <rect x="0" y="296" width="800" height="10" fill="#bdb4a0" />
+  <rect x="0" y="306" width="800" height="294" fill="#4b5350" />
+  <rect x="0" y="306" width="800" height="12" fill="#3c4341" />
+  <g fill="#f6f3ea" opacity="0.75">
+    <rect x="54" y="492" width="96" height="10" rx="5" />
+    <rect x="218" y="492" width="96" height="10" rx="5" />
+    <rect x="382" y="492" width="96" height="10" rx="5" />
+    <rect x="546" y="492" width="96" height="10" rx="5" />
+    <rect x="710" y="492" width="96" height="10" rx="5" />
+  </g>
+  <path
+    d="M284 410c26-28 96-40 158-28 58 12 100 38 90 66-11 29-88 42-157 27-60-13-104-37-91-65Z"
+    fill="#3a413e"
+    stroke="#2c3331"
+    stroke-width="3"
+  />
+  <path d="M318 418c24-11 60-16 92-12m-70 25c28-8 66-9 94-3m-76 18c24-5 48-5 68-1" stroke="#4d5551" stroke-width="4" stroke-linecap="round" fill="none" />
+  <g transform="translate(28 28)">
+    <rect width="128" height="42" rx="6" fill="#0e7c6b" stroke="#12201d" stroke-width="3" />
+    <text x="15" y="28" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#f6f3ea">
+      AFTER
+    </text>
+  </g>
+  <g transform="translate(680 540)">
+    <circle cx="20" cy="20" r="20" fill="#0e7c6b" stroke="#12201d" stroke-width="3" />
+    <path d="m11 21 6 6 12-14" stroke="#f6f3ea" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="660" y="582" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#f6f3ea" opacity="0.65">
+    CivicSnap · verified fix
+  </text>
+</svg>

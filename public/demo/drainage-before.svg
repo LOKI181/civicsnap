@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Before: a blocked storm drain is flooding the street">
+  <rect width="800" height="600" fill="#dfe7e2" />
+  <g fill="#c9d3cc">
+    <rect x="0" y="0" width="800" height="46" />
+    <rect x="0" y="46" width="800" height="10" fill="#b7c3bb" />
+  </g>
+  <g fill="#cfd8d1">
+    <rect x="42" y="86" width="180" height="210" />
+    <rect x="246" y="120" width="150" height="176" />
+    <rect x="606" y="92" width="152" height="204" />
+  </g>
+  <g fill="#b9c6be">
+    <rect x="62" y="112" width="36" height="28" />
+    <rect x="116" y="112" width="36" height="28" />
+    <rect x="170" y="112" width="36" height="28" />
+    <rect x="62" y="164" width="36" height="28" />
+    <rect x="116" y="164" width="36" height="28" />
+    <rect x="170" y="164" width="36" height="28" />
+    <rect x="626" y="118" width="30" height="24" />
+    <rect x="680" y="118" width="30" height="24" />
+    <rect x="734" y="118" width="30" height="24" />
+    <rect x="626" y="166" width="30" height="24" />
+    <rect x="680" y="166" width="30" height="24" />
+  </g>
+  <rect x="0" y="296" width="800" height="304" fill="#4c5552" />
+  <rect x="0" y="296" width="800" height="12" fill="#3b4340" />
+  <path d="M0 348c120-20 232 22 356 6 128-17 218-34 344-10 34 7 66 16 100 18v238H0Z" fill="#5f7d74" opacity="0.9" />
+  <path d="M0 392c108-16 208 16 328 4 128-12 234-30 360-8 40 7 78 16 112 20v192H0Z" fill="#4f7368" opacity="0.85" />
+  <g stroke="#a8c7bb" stroke-width="4" opacity="0.6" stroke-linecap="round">
+    <path d="M80 420c28-10 56-8 84 2m-70 34c30-8 62-8 92 2m390-6c30-10 62-10 92 0m-70 38c28-8 56-8 84 2" />
+  </g>
+  <g>
+    <rect x="520" y="330" width="128" height="92" rx="6" fill="#2f3a36" stroke="#1f2925" stroke-width="4" />
+    <g stroke="#66736e" stroke-width="7">
+      <path d="M534 350h100M534 372h100M534 394h100" />
+    </g>
+  </g>
+  <g fill="#6f5a3a" stroke="#4a3c27" stroke-width="3">
+    <path d="M452 358c-20 2-34 18-28 32 5 12 26 16 38 6 10-9 8-38-10-38Z" />
+    <path d="M660 330c-16 4-22 22-12 32 9 9 26 6 30-8 4-12-4-28-18-24Z" />
+    <path d="M380 470c-18 0-30 16-22 28 7 11 28 12 36-2 6-11-2-26-14-26Z" />
+  </g>
+  <g fill="#87a89b" opacity="0.8">
+    <circle cx="332" cy="388" r="5" />
+    <circle cx="312" cy="404" r="4" />
+    <circle cx="348" cy="410" r="4" />
+  </g>
+  <g transform="translate(28 28)">
+    <rect width="136" height="42" rx="6" fill="#f6f3ea" stroke="#12201d" stroke-width="3" />
+    <text x="15" y="28" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#12201d">
+      BEFORE
+    </text>
+  </g>
+  <text x="772" y="578" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#f6f3ea" opacity="0.65">
+    CivicSnap · demo evidence
+  </text>
+</svg>

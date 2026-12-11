@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Before: an overflowing garbage bin on a footpath">
+  <rect width="800" height="600" fill="#f6f3ea" />
+  <rect x="0" y="70" width="800" height="260" fill="#e3ddcd" />
+  <rect x="0" y="70" width="800" height="18" fill="#d9d2c0" />
+  <g fill="#d9d2c0">
+    <rect x="58" y="120" width="128" height="150" rx="4" />
+    <rect x="226" y="104" width="150" height="72" rx="6" />
+    <rect x="650" y="112" width="104" height="160" rx="4" />
+  </g>
+  <g fill="#c3bba8">
+    <rect x="78" y="142" width="88" height="10" />
+    <rect x="78" y="168" width="88" height="10" />
+    <rect x="78" y="194" width="58" height="10" />
+    <rect x="246" y="124" width="110" height="10" />
+    <rect x="246" y="146" width="80" height="10" />
+    <rect x="670" y="138" width="64" height="10" />
+    <rect x="670" y="164" width="64" height="10" />
+    <rect x="670" y="190" width="44" height="10" />
+  </g>
+  <rect x="0" y="330" width="800" height="270" fill="#d9d2c0" />
+  <rect x="0" y="330" width="800" height="14" fill="#bdb4a0" />
+  <g stroke="#c3bba8" stroke-width="3">
+    <path d="M0 404h800M0 476h800M120 344v270M360 344v270M600 344v270" />
+  </g>
+  <g>
+    <rect x="392" y="298" width="196" height="212" rx="10" fill="#2f7d5c" stroke="#12201d" stroke-width="4" />
+    <rect x="384" y="278" width="212" height="34" rx="8" fill="#3c926d" stroke="#12201d" stroke-width="4" />
+    <path d="M384 286c-26-24 12-54 42-34" fill="none" stroke="#12201d" stroke-width="4" stroke-linecap="round" />
+    <rect x="420" y="360" width="140" height="8" rx="4" fill="#25634a" />
+    <rect x="420" y="388" width="140" height="8" rx="4" fill="#25634a" />
+    <rect x="420" y="416" width="140" height="8" rx="4" fill="#25634a" />
+  </g>
+  <g stroke="#12201d" stroke-width="4" fill="#3a4440">
+    <path d="M330 372c-26 8-34 42-16 62 14 16 46 12 54-8 8-22-10-58-38-54Z" />
+    <path d="M470 300c-24-10-46 8-42 30 4 20 30 28 46 14 14-12 12-36-4-44Z" />
+    <path d="M560 402c-20 12-24 42-6 56 16 12 42 2 44-18 2-20-18-50-38-38Z" />
+  </g>
+  <g fill="#eaa63a">
+    <circle cx="348" cy="404" r="6" />
+    <circle cx="356" cy="418" r="5" />
+    <circle cx="512" cy="320" r="5" />
+    <circle cx="530" cy="422" r="6" />
+  </g>
+  <g stroke="#7a4d09" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <path d="M604 300c-8-10 8-18 0-28m18 34c-8-10 8-18 0-28m-38 40c-8-10 8-18 0-28" />
+  </g>
+  <g transform="translate(28 28)">
+    <rect width="136" height="42" rx="6" fill="#f6f3ea" stroke="#12201d" stroke-width="3" />
+    <text x="15" y="28" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#12201d">
+      BEFORE
+    </text>
+  </g>
+  <text x="772" y="578" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#52625d">
+    CivicSnap · demo evidence
+  </text>
+</svg>
