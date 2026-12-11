@@ -4,7 +4,11 @@
 
 CivicSnap turns a phone photo of a civic problem into an AI-triaged, deduplicated, publicly trackable report — with before/after photo proof when a reviewer closes it. Built for **Employers Meet 2026** as a complete, honest, working product rather than a slide deck.
 
+**Live demo:** <https://civicsnap-tau.vercel.app> · **Source:** <https://github.com/LOKI181/civicsnap>
+
 > Demo build, honest scope: nothing is sent to a municipality. Reports live in your browser (demo mode) or in your own Supabase project (live mode). AI triage is a **draft** that a human can always override.
+>
+> The public deployment runs in zero-key **demo mode** (browser-local data, offline AI draft) until you add your own `GEMINI_API_KEY` / Supabase variables.
 
 ---
 
@@ -125,5 +129,11 @@ More depth: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DEMO-SCRIPT.md
 1. Import the repo, framework preset **Vite** (`vercel.json` is included).
 2. Add `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and `GEMINI_API_KEY` in Project Settings → Environment Variables.
 3. Deploy. `api/triage.ts` becomes `/api/triage`; SPA routes are rewritten to `index.html`.
+4. Verify:
+   - `GET /api/triage` → `405 METHOD_NOT_ALLOWED`
+   - `POST /api/triage` with `{}` → `400 INVALID_REQUEST`
+   - with a valid image and no key → `503 AI_NOT_CONFIGURED` (the UI then shows an offline draft)
 
-For a zero-key public demo, omit the Supabase variables: the deployment runs in demo mode with browser-local data.
+`vercel.json` sets `functions["api/triage.ts"].includeFiles` so the shared `server/` and `src/lib/` sources are packaged into the serverless function. Without it, the deployed function fails at runtime with `ERR_MODULE_NOT_FOUND`.
+
+For a zero-key public demo, omit the Supabase variables: the deployment runs in demo mode with browser-local data. This is exactly how <https://civicsnap-tau.vercel.app> is configured.

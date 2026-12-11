@@ -2,6 +2,8 @@
 
 CivicSnap needs **two services** for live mode: Supabase (database + storage + auth) and Google AI Studio (Gemini triage). Both have free tiers. Locally everything goes into `.env.local`; on Vercel it goes into **Project → Settings → Environment Variables**.
 
+> **Current public deployment:** <https://civicsnap-tau.vercel.app> — zero-key demo mode. Add only `GEMINI_API_KEY` to turn on real AI triage while staying browser-local; add Supabase as well for shared live data.
+
 > Never commit `.env.local`. It is already gitignored. `.env.example` is the safe template.
 
 ---
@@ -40,7 +42,7 @@ Both are **public by design** — RLS protects the data. Never use the `service_
 
 **Authentication → URL Configuration**:
 
-- Site URL: `http://localhost:5173` now; add your Vercel URL later.
+- Site URL: `http://localhost:5173` locally, `https://civicsnap-tau.vercel.app` for the public deployment (add both, plus `/admin` redirect URLs if your Supabase project asks for them).
 
 ### Make yourself a reviewer (once)
 
@@ -103,9 +105,9 @@ Leave `GEMINI_API_KEY` empty → offline draft by design. Leave Supabase values 
 
 ## 4. Vercel environment variables
 
-After the project is imported/deployed:
+The project is already linked and deployed (GitHub integration + CLI). To change live configuration:
 
-1. Vercel Dashboard → your project → **Settings → Environment Variables**.
+1. Vercel Dashboard → project **civicsnap** → **Settings → Environment Variables**.
 2. Add the same four values:
 
 | Name | Environments | Secret? |

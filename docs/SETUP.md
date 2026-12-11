@@ -135,7 +135,7 @@ Expected:
    - `VITE_SUPABASE_ANON_KEY`
    - `GEMINI_API_KEY`
    - optional `VITE_ADMIN_PASSCODE` (demo fallback only)
-3. Deploy. `vercel.json` rewrites non-API routes to `index.html`; `api/triage.ts` is detected as a function.
+3. Deploy. `vercel.json` rewrites non-API routes to `index.html`; `api/triage.ts` is detected as a function. The `functions["api/triage.ts"].includeFiles` entry packages the shared `server/` and `src/lib/` sources — without it the function crashes with `ERR_MODULE_NOT_FOUND` on Vercel.
 4. Add the Vercel URL to Supabase **Authentication → URL Configuration** and the Storage CORS origins if needed.
 
 For a key-free public demo, skip the Supabase variables. The deployment falls back to browser-local demo mode automatically.

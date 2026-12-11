@@ -55,8 +55,8 @@ Legend: ✅ built & tested · 🟡 needs your cloud account · ⬜ future (not M
 | README, SETUP, ARCHITECTURE, DEMO-SCRIPT | ✅ | `docs/` |
 | CI workflow (lint → typecheck → test → build → e2e) | ✅ | `.github/workflows/ci.yml` |
 | Vercel config + serverless triage entry | ✅ | `vercel.json`, `api/triage.ts` |
-| GitHub repository | ✅ | `https://github.com/LOKI181/civicsnap` |
-| Vercel public demo (zero-key demo mode) | ✅ | see repo README / deployment URL |
+| GitHub repository (public, CI on push) | ✅ | <https://github.com/LOKI181/civicsnap> |
+| Vercel public demo (zero-key demo mode) | ✅ | <https://civicsnap-tau.vercel.app> |
 | Supabase project + migration applied | 🟡 | needs your Supabase account (free) |
 | Gemini API key configured | 🟡 | needs your Google AI Studio key (free) |
 | Vercel env vars for live mode | 🟡 | dashboard, after the two keys above |
