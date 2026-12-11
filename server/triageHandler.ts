@@ -10,6 +10,15 @@ const REQUEST_SCHEMA = z.object({
 
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const RATE_MAX_REQUESTS = 30;
+/** Keep one slow model from burning the whole Vercel invocation. */
+const MODEL_TIMEOUT_MS = 15_000;
+/** Stay below the 60 s Vercel function limit even with retries. */
+const TOTAL_BUDGET_MS = 40_000;
+const RETRY_DELAY_MS = 400;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 interface RateBucket {
   count: number;
@@ -152,6 +161,7 @@ async function callGemini(
   base64: string,
   mimeType: string,
   prompt: string,
+  timeoutMs: number,
 ): Promise<GeminiCallResult> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     model,
@@ -162,6 +172,7 @@ async function callGemini(
     response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(Math.max(1_000, Math.min(MODEL_TIMEOUT_MS, timeoutMs))),
       body: JSON.stringify({
         contents: [
           {
@@ -270,7 +281,14 @@ function normalizeResult(
 function modelCandidates(): string[] {
   const configured = process.env.GEMINI_MODEL?.trim();
   return Array.from(
-    new Set([configured, 'gemini-3.8-flash', 'gemini-2.5-flash'].filter(Boolean)),
+    new Set(
+      [
+        configured,
+        'gemini-3.1-flash-lite',
+        'gemini-flash-lite-latest',
+        'gemini-3.5-flash',
+      ].filter(Boolean),
+    ),
   ) as string[];
 }
 
@@ -326,36 +344,50 @@ export async function handleTriage(
   const startedAt = Date.now();
   let lastStatus = 502;
 
-  for (const model of modelCandidates()) {
-    const response = await callGemini(
-      apiKey,
-      model,
-      image.base64,
-      image.mimeType,
-      prompt,
-    );
+  modelLoop: for (const model of modelCandidates()) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const remaining = TOTAL_BUDGET_MS - (Date.now() - startedAt);
+      if (remaining < 2_000) break;
 
-    if (!response.ok) {
+      const response = await callGemini(
+        apiKey,
+        model,
+        image.base64,
+        image.mimeType,
+        prompt,
+        remaining,
+      );
+
+      if (response.ok) {
+        const raw = extractJson(response.text ?? '');
+        if (raw === null) {
+          lastStatus = 502;
+          break;
+        }
+
+        return {
+          status: 200,
+          body: {
+            result: normalizeResult(raw, locale, parsed.data.categoryHint),
+            model,
+            latency_ms: Date.now() - startedAt,
+          },
+        };
+      }
+
       lastStatus = response.status;
-      // 404 = model retired; 400 = payload/schema mismatch. Try the fallback.
-      if (response.status === 404 || response.status === 400) continue;
+
+      // Quota is account-wide; another model will not help.
+      if (response.status === 429) break modelLoop;
+
+      // Overloaded models are worth one quick retry before moving on.
+      if (response.status === 503 && attempt === 0) {
+        await sleep(RETRY_DELAY_MS);
+        continue;
+      }
+
       break;
     }
-
-    const raw = extractJson(response.text ?? '');
-    if (raw === null) {
-      lastStatus = 502;
-      continue;
-    }
-
-    return {
-      status: 200,
-      body: {
-        result: normalizeResult(raw, locale, parsed.data.categoryHint),
-        model,
-        latency_ms: Date.now() - startedAt,
-      },
-    };
   }
 
   return {

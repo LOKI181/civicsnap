@@ -48,15 +48,15 @@ Legend: ✅ built & tested · 🟡 needs your cloud account · ⬜ future (not M
 
 | Deliverable | Status | Where |
 | --- | --- | --- |
-| 48 Vitest unit tests | ✅ | `src/**/*.test.ts` |
+| 52 Vitest unit tests | ✅ | `src/**/*.test.ts` |
 | 16 Playwright e2e tests (incl. axe WCAG A/AA) | ✅ | `tests/e2e/` |
 | Typecheck, lint, build all green | ✅ | verified locally |
-| Route-level code splitting (147 kB initial gzip) | ✅ | `src/App.tsx` |
+| Route-level code splitting (~147 kB demo / ~202 kB live initial gzip) | ✅ | `src/App.tsx` |
 | README, SETUP, ARCHITECTURE, DEMO-SCRIPT | ✅ | `docs/` |
 | CI workflow (lint → typecheck → test → build → e2e) | ✅ | `.github/workflows/ci.yml` |
 | Vercel config + serverless triage entry | ✅ | `vercel.json`, `api/triage.ts` |
 | GitHub repository (public, CI on push) | ✅ | <https://github.com/LOKI181/civicsnap> |
-| Vercel public demo (zero-key demo mode) | ✅ | <https://civicsnap-tau.vercel.app> |
+| Vercel public deployment (live when configured, demo fallback) | ✅ | <https://civicsnap-tn.vercel.app> |
 | Supabase project + migration applied | 🟡 | needs your Supabase account (free) |
 | Gemini API key configured | 🟡 | needs your Google AI Studio key (free) |
 | Vercel env vars for live mode | 🟡 | dashboard, after the two keys above |

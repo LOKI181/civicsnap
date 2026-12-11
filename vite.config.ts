@@ -6,13 +6,22 @@ import { triageDevPlugin } from './server/viteTriagePlugin.ts';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  const forceDemo =
+    process.env.VITE_FORCE_DEMO === 'true' || env.VITE_FORCE_DEMO === 'true';
 
-  // Make server-side keys available to the local /api/triage middleware.
-  if (env.GEMINI_API_KEY && !process.env.GEMINI_API_KEY) {
-    process.env.GEMINI_API_KEY = env.GEMINI_API_KEY;
-  }
-  if (env.GEMINI_MODEL && !process.env.GEMINI_MODEL) {
-    process.env.GEMINI_MODEL = env.GEMINI_MODEL;
+  // Forced demo mode must be deterministic: Playwright and the zero-key demo
+  // expect the offline draft even when the developer has a local Gemini key.
+  if (forceDemo) {
+    process.env.GEMINI_API_KEY = '';
+    process.env.GEMINI_MODEL = '';
+  } else {
+    // Make server-side keys available to the local /api/triage middleware.
+    if (env.GEMINI_API_KEY && !process.env.GEMINI_API_KEY) {
+      process.env.GEMINI_API_KEY = env.GEMINI_API_KEY;
+    }
+    if (env.GEMINI_MODEL && !process.env.GEMINI_MODEL) {
+      process.env.GEMINI_MODEL = env.GEMINI_MODEL;
+    }
   }
 
   return {

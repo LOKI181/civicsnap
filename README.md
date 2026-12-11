@@ -4,11 +4,11 @@
 
 CivicSnap turns a phone photo of a civic problem into an AI-triaged, deduplicated, publicly trackable report — with before/after photo proof when a reviewer closes it. Built for **Employers Meet 2026** as a complete, honest, working product rather than a slide deck.
 
-**Live demo:** <https://civicsnap-tau.vercel.app> · **Source:** <https://github.com/LOKI181/civicsnap>
+**Live demo:** <https://civicsnap-tn.vercel.app> · **Source:** <https://github.com/LOKI181/civicsnap>
 
 > Demo build, honest scope: nothing is sent to a municipality. Reports live in your browser (demo mode) or in your own Supabase project (live mode). AI triage is a **draft** that a human can always override.
 >
-> The public deployment runs in zero-key **demo mode** (browser-local data, offline AI draft) until you add your own `GEMINI_API_KEY` / Supabase variables.
+> The public deployment runs in **live mode** when Supabase and Gemini variables are configured, and falls back to zero-key **demo mode** (browser-local data, offline AI draft) when they are not.
 
 ---
 
@@ -67,9 +67,9 @@ VITE_ADMIN_PASSCODE=my-demo-code
 
    ```bash
    VITE_SUPABASE_URL=https://<project>.supabase.co
-   VITE_SUPABASE_ANON_KEY=<anon key>
+   VITE_SUPABASE_ANON_KEY=<anon key>  # or VITE_SUPABASE_PUBLISHABLE_KEY=<sb_publishable_...>
    GEMINI_API_KEY=<server-side key>
-   GEMINI_MODEL=gemini-3.8-flash
+   GEMINI_MODEL=gemini-3.1-flash-lite
    ```
 6. Restart `npm run dev`. The header badge switches from **Demo** to **Live**.
 
@@ -90,7 +90,7 @@ Full instructions, including deployment: [docs/SETUP.md](docs/SETUP.md).
 
 ## Tests
 
-- **48 unit tests** cover geo distance/dedupe, validation and category normalisation, triage envelope fallbacks, demo repository rules (votes, flags, daily limit, resolve-with-evidence, reset) and draft persistence.
+- **52 unit tests** cover geo distance/dedupe, validation and category normalisation, Supabase key-name resolution, triage envelope fallbacks, demo repository rules (votes, flags, daily limit, resolve-with-evidence, reset) and draft persistence.
 - **16 Playwright tests** cover the public shell, 404, feed search, full report submission, duplicate/upvote gate, issue detail upvote/spam/before-after, reviewer gate, In Progress → Resolved with evidence, demo reset and axe WCAG A/AA checks.
 - The e2e suite runs with `VITE_FORCE_DEMO=true` and mocked geolocation, so it needs no keys or network.
 
@@ -136,4 +136,4 @@ More depth: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DEMO-SCRIPT.md
 
 `vercel.json` sets `functions["api/triage.ts"].includeFiles` so the shared `server/` and `src/lib/` sources are packaged into the serverless function. Without it, the deployed function fails at runtime with `ERR_MODULE_NOT_FOUND`.
 
-For a zero-key public demo, omit the Supabase variables: the deployment runs in demo mode with browser-local data. This is exactly how <https://civicsnap-tau.vercel.app> is configured.
+For a zero-key public demo, omit the Supabase variables: the deployment runs in demo mode with browser-local data.

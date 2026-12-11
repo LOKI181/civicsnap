@@ -4,7 +4,8 @@
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
   "functions": {
     "api/triage.ts": {
-      "includeFiles": "{server/**,src/lib/types.ts,src/lib/validation.ts}"
+      "includeFiles": "{server/**,src/lib/types.ts,src/lib/validation.ts}",
+      "maxDuration": 60
     }
   }
 }

@@ -2,7 +2,7 @@
 
 CivicSnap needs **two services** for live mode: Supabase (database + storage + auth) and Google AI Studio (Gemini triage). Both have free tiers. Locally everything goes into `.env.local`; on Vercel it goes into **Project → Settings → Environment Variables**.
 
-> **Current public deployment:** <https://civicsnap-tau.vercel.app> — zero-key demo mode. Add only `GEMINI_API_KEY` to turn on real AI triage while staying browser-local; add Supabase as well for shared live data.
+> **Public deployment:** <https://civicsnap-tn.vercel.app>. It runs live when Supabase/Gemini variables are set and falls back to demo mode when they are missing. Add only `GEMINI_API_KEY` for real AI with browser-local data; add Supabase as well for shared live data.
 
 > Never commit `.env.local`. It is already gitignored. `.env.example` is the safe template.
 
@@ -23,7 +23,7 @@ Open **Project Settings → API** (or **Data API**):
 | Value | Where | Goes into |
 | --- | --- | --- |
 | Project URL | looks like `https://abcdefgh.supabase.co` | `VITE_SUPABASE_URL` |
-| `anon` / publishable key | `eyJ...` (legacy anon) or `sb_publishable_...` | `VITE_SUPABASE_ANON_KEY` |
+| `anon` / publishable key | `eyJ...` (legacy anon) or `sb_publishable_...` | `VITE_SUPABASE_ANON_KEY` **or** `VITE_SUPABASE_PUBLISHABLE_KEY` (both work) |
 
 Both are **public by design** — RLS protects the data. Never use the `service_role` / `sb_secret_...` key in the browser or in `VITE_*`.
 
@@ -42,7 +42,7 @@ Both are **public by design** — RLS protects the data. Never use the `service_
 
 **Authentication → URL Configuration**:
 
-- Site URL: `http://localhost:5173` locally, `https://civicsnap-tau.vercel.app` for the public deployment (add both, plus `/admin` redirect URLs if your Supabase project asks for them).
+- Site URL: `http://localhost:5173` locally, `https://civicsnap-tn.vercel.app` for the public deployment (add both, plus `/admin` redirect URLs if your Supabase project asks for them).
 
 ### Make yourself a reviewer (once)
 
@@ -63,7 +63,7 @@ update public.profiles set role = 'reviewer' where email = 'you@example.com';
 
 Free-tier note: Google may use free-tier prompts/images to improve products. Do not send sensitive photos. If quota runs out, CivicSnap automatically shows the **Offline draft** and the report flow still works.
 
-Model: `GEMINI_MODEL=gemini-3.8-flash` (the handler also tries fallback models).
+Model: `GEMINI_MODEL=gemini-3.1-flash-lite` — ~2–4 s triage in testing, with up to one retry. The handler also falls back to `gemini-flash-lite-latest` and `gemini-3.5-flash` if the first model is retired, overloaded or times out. `gemini-3.8-flash` works but was measured at 90–100 s, so it is a poor demo default.
 
 ---
 
@@ -81,8 +81,10 @@ Fill it like this:
 ```bash
 VITE_SUPABASE_URL=https://your-project-ref.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-or-publishable-key
+# or, using the name shown in current Supabase dashboards:
+# VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 GEMINI_API_KEY=your-gemini-key
-GEMINI_MODEL=gemini-3.8-flash
+GEMINI_MODEL=gemini-3.1-flash-lite
 ```
 
 Restart:
@@ -113,7 +115,7 @@ The project is already linked and deployed (GitHub integration + CLI). To change
 | Name | Environments | Secret? |
 | --- | --- | --- |
 | `VITE_SUPABASE_URL` | Production, Preview | No |
-| `VITE_SUPABASE_ANON_KEY` | Production, Preview | No (RLS protects) |
+| `VITE_SUPABASE_ANON_KEY` or `VITE_SUPABASE_PUBLISHABLE_KEY` | Production, Preview | No (RLS protects) |
 | `GEMINI_API_KEY` | Production, Preview | **Yes** |
 | `GEMINI_MODEL` (optional) | Production, Preview | No |
 

@@ -38,12 +38,12 @@ Set in `.env.local`:
 
 ```bash
 GEMINI_API_KEY=your-key
-GEMINI_MODEL=gemini-3.8-flash
+GEMINI_MODEL=gemini-3.1-flash-lite
 ```
 
 Notes:
 
-- `GEMINI_MODEL` is optional; the handler also tries fallback models when a model is unavailable.
+- `GEMINI_MODEL` is optional; the handler also tries `gemini-3.1-flash-lite`, `gemini-flash-lite-latest` and `gemini-3.5-flash` when a model is retired, overloaded or times out. `gemini-3.1-flash-lite` measured ~2–4 s vs 90–100 s for `gemini-3.8-flash`. Overloaded models get one quick retry within a 40 s total budget.
 - Requests are capped at 30 per IP per hour in memory. Good for a demo; use Redis/KV for real scale.
 - If the key is missing, quota is exhausted or the response is malformed/cut off, the API returns a structured error and the client shows the offline draft. The report flow never blocks on AI.
 - The prompt instructs the model to ignore text inside the image and to avoid people, plates, private property and invented street names.
@@ -105,6 +105,7 @@ Create `.env.local` (copy `.env.example` and fill it):
 ```bash
 VITE_SUPABASE_URL=https://<project-ref>.supabase.co
 VITE_SUPABASE_ANON_KEY=<anon public key>
+# or VITE_SUPABASE_PUBLISHABLE_KEY=<sb_publishable_...>
 GEMINI_API_KEY=<server key>
 ```
 
@@ -132,7 +133,7 @@ Expected:
 1. Push the repo and import it in Vercel. Framework preset: **Vite**.
 2. Environment variables (Production + Preview):
    - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
+   - `VITE_SUPABASE_ANON_KEY` (or `VITE_SUPABASE_PUBLISHABLE_KEY`)
    - `GEMINI_API_KEY`
    - optional `VITE_ADMIN_PASSCODE` (demo fallback only)
 3. Deploy. `vercel.json` rewrites non-API routes to `index.html`; `api/triage.ts` is detected as a function. The `functions["api/triage.ts"].includeFiles` entry packages the shared `server/` and `src/lib/` sources — without it the function crashes with `ERR_MODULE_NOT_FOUND` on Vercel.
