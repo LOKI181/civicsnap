@@ -56,6 +56,7 @@ export function IssueCard({
         aria-hidden
       >
         <img
+          decoding="async"
           src={issue.before_image_url}
           alt=""
           loading="lazy"

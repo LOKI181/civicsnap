@@ -23,7 +23,7 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
     'border-ink bg-white text-ink shadow-stamp-sm hover:bg-paper-deep hover:shadow-stamp active:shadow-none',
   ghost: 'border-transparent bg-transparent text-ink hover:bg-ink/5',
   danger:
-    'border-ink bg-coral text-white shadow-stamp-sm hover:bg-[#b83f20] hover:shadow-stamp active:shadow-none',
+    'border-ink bg-coral text-white shadow-stamp-sm hover:bg-coral-deep hover:shadow-stamp active:shadow-none',
   subtle:
     'border-ink/20 bg-paper-deep text-ink hover:border-ink/40 hover:bg-mist/60',
 };
@@ -95,8 +95,8 @@ type BadgeTone = 'neutral' | 'open' | 'progress' | 'resolved' | 'ink' | 'amber';
 
 const BADGE_TONES: Record<BadgeTone, string> = {
   neutral: 'border-ink/15 bg-paper-deep text-ink-soft',
-  open: 'border-coral/30 bg-coral-soft text-[#8e2f16]',
-  progress: 'border-amber/40 bg-amber-soft text-[#7a4d09]',
+  open: 'border-coral/30 bg-coral-soft text-danger-ink',
+  progress: 'border-amber/40 bg-amber-soft text-warn-ink',
   resolved: 'border-teal/30 bg-teal-soft text-teal-deep',
   ink: 'border-ink bg-ink text-paper',
   amber: 'border-amber/50 bg-amber text-ink',
@@ -208,25 +208,122 @@ export function EmptyState({
   description,
   action,
   className,
+  illustration,
 }: {
   icon?: ReactNode;
   title: string;
   description: string;
   action?: ReactNode;
   className?: string;
+  illustration?: ReactNode;
 }) {
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink/20 bg-white/60 px-6 py-14 text-center',
+        'flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink/20 bg-paper-deep/40 px-6 py-14 text-center',
         className,
       )}
     >
-      {icon ? <div className="mb-3 text-teal">{icon}</div> : null}
-      <h3 className="font-display text-xl font-semibold">{title}</h3>
+      {illustration ? (
+        <div className="mb-4 text-ink/40" aria-hidden>{illustration}</div>
+      ) : icon ? (
+        <div className="mb-3 text-teal">{icon}</div>
+      ) : null}
+      <h3 className="font-display text-xl font-semibold text-ink">{title}</h3>
       <p className="mt-1 max-w-sm text-sm text-ink-soft">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
+  );
+}
+
+// Pre-built empty states for common scenarios
+export function EmptyFeedState({ action }: { action?: ReactNode }) {
+  return (
+    <EmptyState
+      illustration={
+        <svg viewBox="0 0 120 120" className="size-24" fill="none" aria-hidden>
+          <circle cx="60" cy="60" r="50" stroke="currentColor" strokeWidth="1.5" strokeDasharray="8 8" />
+          <path d="M60 30v30M45 45l15 15-15 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      }
+      title="No civic signals yet"
+      description="Be the first to document a local problem. One photo is enough to start the public record."
+      action={action}
+    />
+  );
+}
+
+export function EmptyFilterState({ action }: { action?: ReactNode }) {
+  return (
+    <EmptyState
+      illustration={
+        <svg viewBox="0 0 120 120" className="size-24" fill="none" aria-hidden>
+          <rect x="15" y="15" width="90" height="90" rx="8" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M35 50h50M35 60h50M35 70h50" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="75" cy="85" r="5" fill="currentColor" />
+        </svg>
+      }
+      title="No reports match those filters"
+      description="Try clearing the search or category filter. The record may still have the issue under a different category."
+      action={action}
+    />
+  );
+}
+
+export function EmptyQueueState({ action }: { action?: ReactNode }) {
+  return (
+    <EmptyState
+      illustration={
+        <svg viewBox="0 0 120 120" className="size-24" fill="none" aria-hidden>
+          <path d="M20 90h80M40 90V40a10 10 0 0 1 10-10h20a10 10 0 0 1 10 10v50" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="60" cy="60" r="15" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M60 50v10M55 60h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      }
+      title="Queue is clear"
+      description="No reports match this filter. Check another status or reset the search."
+      action={action}
+    />
+  );
+}
+
+export function EmptySearchState({ action }: { action?: ReactNode }) {
+  return (
+    <EmptyState
+      illustration={
+        <svg viewBox="0 0 120 120" className="size-24" fill="none" aria-hidden>
+          <circle cx="60" cy="60" r="35" stroke="currentColor" strokeWidth="2" />
+          <path d="M78 78l22 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M50 60h20M60 50v20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      }
+      title="No results found"
+      description="Try different keywords or check the spelling."
+      action={action}
+    />
+  );
+}
+
+export function OfflineState({ onRetry }: { onRetry?: () => void }) {
+  return (
+    <EmptyState
+      illustration={
+        <svg viewBox="0 0 120 120" className="size-24" fill="none" aria-hidden>
+          <rect x="20" y="25" width="80" height="70" rx="6" stroke="currentColor" strokeWidth="2" />
+          <path d="M35 40h50M35 50h30M35 60h50" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M60 95v-20M50 85h20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      }
+      title="You're offline"
+      description="Live reports need a connection. Pages you already opened still load from the cache."
+      action={
+        onRetry ? (
+          <Button variant="secondary" onClick={onRetry}>
+            Try again
+          </Button>
+        ) : undefined
+      }
+    />
   );
 }
 

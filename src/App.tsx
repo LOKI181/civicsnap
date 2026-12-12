@@ -4,6 +4,7 @@ import { Toaster } from 'sonner';
 import { AppShell, ScrollToTop } from '@/components/layout';
 import { Skeleton } from '@/components/ui';
 import { HomePage } from '@/pages/HomePage';
+import { ThemeProvider } from '@/context/ThemeContext';
 
 // Route-level splitting keeps Leaflet, the report wizard and the reviewer
 // console out of the first mobile paint.
@@ -44,9 +45,10 @@ function SuspenseRoute({ children }: { children: ReactNode }) {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
+    <ThemeProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
         <Route element={<AppShell />}>
           <Route index element={<HomePage />} />
           <Route
@@ -97,15 +99,16 @@ export function App() {
         richColors={false}
         toastOptions={{
           style: {
-            background: '#f6f3ea',
-            border: '2px solid #12201d',
+            background: 'var(--color-paper)',
+            border: '2px solid var(--color-ink)',
             borderRadius: '12px',
-            color: '#12201d',
-            boxShadow: '4px 4px 0 0 #12201d',
+            color: 'var(--color-ink)',
+            boxShadow: 'var(--shadow-stamp)',
             fontSize: '13px',
           },
         }}
       />
-    </BrowserRouter>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }

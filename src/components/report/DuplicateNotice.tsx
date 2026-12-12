@@ -37,7 +37,7 @@ export function DuplicateNotice({
   return (
     <div className="mt-4 rounded-xl border-2 border-amber/50 bg-amber-soft/50 p-4">
       <div className="flex items-start gap-2">
-        <TriangleAlert className="mt-0.5 size-4 shrink-0 text-[#7a4d09]" aria-hidden />
+        <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warn-ink" aria-hidden />
         <div>
           <h3 className="text-sm font-semibold">Possible duplicate within 50 m</h3>
           <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">

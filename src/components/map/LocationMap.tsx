@@ -191,7 +191,7 @@ export function LocationMap({
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-2xl border-2 border-ink/20 bg-[#dfe8e3]',
+        'relative overflow-hidden rounded-2xl border-2 border-ink/20 bg-map',
         className,
       )}
     >
@@ -203,7 +203,7 @@ export function LocationMap({
         data-interactive={interactive ? 'true' : 'false'}
       />
       {!ready ? (
-        <div className="absolute inset-0 grid place-items-center bg-[#dfe8e3] text-xs text-ink-soft">
+        <div className="absolute inset-0 grid place-items-center bg-map text-xs text-ink-soft">
           Loading map…
         </div>
       ) : null}

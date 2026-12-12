@@ -29,6 +29,8 @@ import {
   Badge,
   Button,
   Card,
+  EmptyQueueState,
+  EmptySearchState,
   Field,
   Input,
   Modal,
@@ -221,7 +223,7 @@ export function AdminPage() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 { label: 'Open', value: stats.open, tone: 'text-coral' },
-                { label: 'In progress', value: stats.progress, tone: 'text-[#9a6413]' },
+                { label: 'In progress', value: stats.progress, tone: 'text-warn-ink' },
                 { label: 'Resolved', value: stats.resolved, tone: 'text-teal-deep' },
                 { label: 'Spam flags', value: stats.flags, tone: 'text-ink' },
               ].map((item) => (
@@ -300,11 +302,40 @@ export function AdminPage() {
                 ) : null}
 
                 {!error && queue.length === 0 ? (
-                  <div className="p-8 text-center">
-                    <p className="font-display text-lg font-semibold">Queue is clear</p>
-                    <p className="mt-1 text-sm text-ink-soft">
-                      No reports match this filter. Check another status or reset the search.
-                    </p>
+                  <div className="p-4">
+                    {search.trim() ? (
+                      <EmptySearchState
+                        action={
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => {
+                              setStatusFilter('All');
+                              setSearch('');
+                            }}
+                          >
+                            Clear filters
+                          </Button>
+                        }
+                      />
+                    ) : (
+                      <EmptyQueueState
+                        action={
+                          statusFilter !== 'All' ? (
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              onClick={() => {
+                                setStatusFilter('All');
+                                setSearch('');
+                              }}
+                            >
+                              Clear filters
+                            </Button>
+                          ) : undefined
+                        }
+                      />
+                    )}
                   </div>
                 ) : null}
 
@@ -325,8 +356,10 @@ export function AdminPage() {
                           }
                         >
                           <img
+                            decoding="async"
                             src={issue.before_image_url}
                             alt=""
+                            loading="lazy"
                             className="size-14 shrink-0 rounded-lg border border-ink/15 object-cover"
                           />
                           <span className="min-w-0 flex-1">
@@ -409,7 +442,7 @@ export function AdminPage() {
           </div>
         }
       >
-        <p className="rounded-lg border border-amber/40 bg-amber-soft/60 px-3 py-2 text-xs leading-relaxed text-[#7a4d09]">
+        <p className="rounded-lg border border-amber/40 bg-amber-soft/60 px-3 py-2 text-xs leading-relaxed text-warn-ink">
           This cannot be undone. Export anything you need before resetting.
         </p>
       </Modal>
@@ -761,6 +794,7 @@ function StatusUpdatePanel({
           {afterImage ? (
             <div className="mt-2 flex items-center gap-3 rounded-xl border border-ink/15 bg-white p-2">
               <img
+                decoding="async"
                 src={afterImage.dataUrl}
                 alt="Selected after-fix evidence preview"
                 className="size-16 rounded-lg object-cover"
@@ -781,6 +815,7 @@ function StatusUpdatePanel({
           ) : issue.after_image_url ? (
             <div className="mt-2 flex items-center gap-3 rounded-xl border border-teal/25 bg-teal-soft/40 p-2">
               <img
+                decoding="async"
                 src={issue.after_image_url}
                 alt="Existing after-fix evidence for this report"
                 className="size-16 rounded-lg object-cover"
@@ -820,7 +855,7 @@ function StatusUpdatePanel({
           </Button>
 
           {needsAfterPhoto ? (
-            <p className="mt-2 flex items-start gap-1.5 rounded-lg border border-amber/40 bg-amber-soft/60 px-3 py-2 text-[11px] leading-relaxed text-[#7a4d09]">
+            <p className="mt-2 flex items-start gap-1.5 rounded-lg border border-amber/40 bg-amber-soft/60 px-3 py-2 text-[11px] leading-relaxed text-warn-ink">
               <Clock className="mt-0.5 size-3.5 shrink-0" aria-hidden />
               Resolution cannot be saved without an after photo. The submit button stays disabled
               until evidence is attached.
@@ -829,7 +864,7 @@ function StatusUpdatePanel({
         </div>
 
         {error ? (
-          <p className="rounded-lg border border-coral/40 bg-coral-soft px-3 py-2 text-sm text-[#8e2f16]" role="alert">
+          <p className="rounded-lg border border-coral/40 bg-coral-soft px-3 py-2 text-sm text-danger-ink" role="alert">
             {error}
           </p>
         ) : null}

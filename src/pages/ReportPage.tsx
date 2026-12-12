@@ -427,6 +427,7 @@ export function ReportPage() {
           <Card className="overflow-hidden">
             <div className="grid gap-0 sm:grid-cols-[1.1fr_1fr]">
               <img
+                decoding="async"
                 src={created.before_image_url}
                 alt="Photo attached to your civic report"
                 className="h-full max-h-72 w-full object-cover"
@@ -641,6 +642,7 @@ export function ReportPage() {
               <Card className="overflow-hidden">
                 {photo ? (
                   <img
+                    decoding="async"
                     src={photo.dataUrl}
                     alt="Your civic issue photo"
                     className="aspect-[4/3] w-full object-cover"
@@ -863,7 +865,7 @@ export function ReportPage() {
                 </p>
 
                 {geoError ? (
-                  <p className="mt-3 rounded-lg border border-amber/40 bg-amber-soft/60 px-3 py-2 text-xs leading-relaxed text-[#7a4d09]">
+                  <p className="mt-3 rounded-lg border border-amber/40 bg-amber-soft/60 px-3 py-2 text-xs leading-relaxed text-warn-ink">
                     {geoError}
                   </p>
                 ) : null}
@@ -936,6 +938,7 @@ export function ReportPage() {
               <Card className="overflow-hidden">
                 {photo ? (
                   <img
+                    decoding="async"
                     src={photo.dataUrl}
                     alt="Final civic issue photo preview"
                     className="aspect-[4/3] w-full object-cover"
@@ -1017,7 +1020,7 @@ export function ReportPage() {
 
               {submitError ? (
                 <p
-                  className="mt-3 rounded-lg border border-coral/40 bg-coral-soft px-3 py-2 text-sm text-[#8e2f16]"
+                  className="mt-3 rounded-lg border border-coral/40 bg-coral-soft px-3 py-2 text-sm text-danger-ink"
                   role="alert"
                 >
                   {submitError}

@@ -249,6 +249,7 @@ export function IssueDetailPage() {
               ) : (
                 <div className="relative">
                   <img
+                    decoding="async"
                     src={issue.before_image_url}
                     alt={`Photo submitted with the ${meta.label.toLowerCase()} report`}
                     className="aspect-[4/3] w-full object-cover"

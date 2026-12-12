@@ -181,6 +181,7 @@ export function HomePage() {
             <Card className="overflow-hidden border-ink shadow-stamp-lg">
               <div className="relative">
                 <img
+                  decoding="async"
                   src="/demo/pothole-before.svg"
                   alt="Illustration of a pothole report used as a product preview"
                   className="aspect-[4/3] w-full object-cover"
@@ -375,7 +376,7 @@ export function HomePage() {
       <section className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
         <div className="paper-grid relative overflow-hidden rounded-3xl border-2 border-ink bg-amber-soft p-6 shadow-stamp sm:p-10">
           <div className="relative max-w-2xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#7a4d09]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-warn-ink">
               Ready?
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">

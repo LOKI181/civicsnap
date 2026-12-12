@@ -27,6 +27,9 @@ CivicSnap turns a phone photo of a civic problem into an AI-triaged, deduplicate
 | Reviewer console | Passcode gate in demo mode; status changes with a **mandatory after photo** for Resolved |
 | Anti-abuse | One upvote + one spam flag per citizen, rolling 24-hour report limit (10), image size/type checks, server-side triage rate limit |
 | Offline draft | Report fields survive reloads in `localStorage`; images are deliberately not stored |
+| Installable app | PWA manifest, shortcuts and a precached app shell; OSM tiles and public photos are cached, API and AI calls are never cached |
+| Theming | Light / dark / system themes with pre-paint restore, persisted locally and applied through design tokens |
+| Offline awareness | A banner and offline-specific empty states make it clear when live data needs a connection |
 | Dual data layer | `localStorage` demo adapter or real Supabase Postgres + Storage + RLS, selected automatically |
 
 ## Stack
@@ -106,6 +109,7 @@ npm run test:e2e
 - Demo reviewer gating is a passcode, not security. Live mode relies on Supabase Auth plus Postgres RLS and a `SECURITY DEFINER` status RPC.
 - The triage rate limiter is in-memory per server instance. For production scale, move it to Redis or Vercel KV.
 - Anonymous citizen sign-in is intentionally low-friction; abuse control is one-vote/one-flag constraints plus the daily report limit.
+- The PWA is **read-only offline**: the shell and public photos load from cache, but reports are not queued or replayed. Submitting, upvoting and reviewing need a connection.
 
 ## Project map
 

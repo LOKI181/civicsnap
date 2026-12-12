@@ -4,6 +4,9 @@ dist-ssr
 coverage
 playwright-report
 test-results
+# Local QA screenshots
+/*-mobile.png
+/*-desktop.png
 
 # Never commit secrets; .env.example is the safe template
 .env

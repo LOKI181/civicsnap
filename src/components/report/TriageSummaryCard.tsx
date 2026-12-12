@@ -40,7 +40,7 @@ export function TriageSummaryCard({
           {isAi ? (
             <Sparkles className="size-4 text-teal-deep" aria-hidden />
           ) : (
-            <AlertTriangle className="size-4 text-[#7a4d09]" aria-hidden />
+            <AlertTriangle className="size-4 text-warn-ink" aria-hidden />
           )}
           {isAi ? 'AI triage draft' : 'Offline draft'}
         </span>

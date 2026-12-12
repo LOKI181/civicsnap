@@ -1,7 +1,19 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Filter, List, Map as MapIcon, Plus, RotateCcw, Search, X } from 'lucide-react';
-import { Badge, Button, Card, EmptyState, Input, Select, Skeleton, buttonStyles } from '@/components/ui';
+import {
+  Badge,
+  Button,
+  Card,
+  EmptyFeedState,
+  EmptyFilterState,
+  EmptyState,
+  Input,
+  OfflineState,
+  Select,
+  Skeleton,
+  buttonStyles,
+} from '@/components/ui';
 import { PageHeader } from '@/components/layout';
 import { IssueCard } from '@/components/issues/IssueCard';
 import { CATEGORY_ICONS } from '@/components/issues/meta';
@@ -11,6 +23,7 @@ import { CATEGORIES, SORT_OPTIONS, STATUSES, type Issue, type IssueFilters } fro
 import { useIssues } from '@/hooks/useRepositoryData';
 import { useUpvotes } from '@/hooks/useUpvotes';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { useOnlineStatus } from '@/hooks/usePwa';
 
 const DEFAULT_FILTERS: IssueFilters = {
   status: 'All',
@@ -43,6 +56,7 @@ export function FeedPage() {
   useDocumentTitle('Public feed · CivicSnap');
   const { issues, loading, error, refresh } = useIssues();
   const { upvotedIds } = useUpvotes();
+  const online = useOnlineStatus();
   const [filters, setFilters] = useState<IssueFilters>(DEFAULT_FILTERS);
   const [view, setView] = useState<'list' | 'map'>('list');
   const navigate = useNavigate();
@@ -280,37 +294,39 @@ export function FeedPage() {
           ) : null}
 
           {!initialLoading && error ? (
-            <EmptyState
-              title="The feed could not load"
-              description={error}
-              action={
-                <Button variant="secondary" onClick={refresh}>
-                  Try again
-                </Button>
-              }
-            />
+            online ? (
+              <EmptyState
+                title="The feed could not load"
+                description={error}
+                action={
+                  <Button variant="secondary" onClick={refresh}>
+                    Try again
+                  </Button>
+                }
+              />
+            ) : (
+              <OfflineState onRetry={refresh} />
+            )
           ) : null}
 
           {!initialLoading && !error && filtered.length === 0 ? (
-            <EmptyState
-              title={hasFilters ? 'No reports match those filters' : 'No civic signals yet'}
-              description={
-                hasFilters
-                  ? 'Try clearing the search or category filter. The record may still have the issue under a different category.'
-                  : 'Be the first to document a local problem. One photo is enough to start the public record.'
-              }
-              action={
-                hasFilters ? (
+            hasFilters ? (
+              <EmptyFilterState
+                action={
                   <Button variant="secondary" onClick={() => setFilters(DEFAULT_FILTERS)}>
                     Clear filters
                   </Button>
-                ) : (
+                }
+              />
+            ) : (
+              <EmptyFeedState
+                action={
                   <Link to="/report" className={buttonStyles('primary', 'md')}>
                     Report an issue
                   </Link>
-                )
-              }
-            />
+                }
+              />
+            )
           ) : null}
 
           {!initialLoading && !error && filtered.length > 0 && view === 'list' ? (

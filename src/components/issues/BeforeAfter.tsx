@@ -23,11 +23,13 @@ export function BeforeAfter({
     <figure className={className}>
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-2 border-ink/20 bg-paper-deep">
         <img
+          decoding="async"
           src={beforeUrl}
           alt={`${alt} — before`}
           className="absolute inset-0 size-full object-cover"
         />
         <img
+          decoding="async"
           src={afterUrl}
           alt={`${alt} — after`}
           className="absolute inset-0 size-full object-cover"
@@ -40,7 +42,7 @@ export function BeforeAfter({
           After
         </span>
         <div
-          className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_0_1px_rgba(18,32,29,0.55)]"
+          className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#ffffff] shadow-[0_0_0_1px_rgba(18,32,29,0.55)]"
           style={{ left: `${position}%` }}
           aria-hidden
         >

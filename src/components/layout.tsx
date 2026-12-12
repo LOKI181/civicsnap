@@ -8,11 +8,16 @@ import {
   Plus,
   ShieldCheck,
   X,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { isDemoMode } from '@/lib/env';
 import { repositoryMode } from '@/lib/repository';
 import { buttonStyles } from './ui';
+import { ThemeToggle } from './ThemeToggle';
+import { InstallAppButton, OfflineBanner } from './PwaWidgets';
+import { useTheme } from '@/context/ThemeContext';
 
 const DEMO_BANNER_KEY = 'civicsnap.demo.banner.dismissed';
 
@@ -130,6 +135,10 @@ function SiteHeader() {
           </Link>
         </nav>
 
+        <div className="hidden sm:flex items-center gap-2">
+          <ThemeToggle />
+        </div>
+
         <Link
           to="/report"
           className={buttonStyles('primary', 'sm', 'sm:hidden')}
@@ -150,12 +159,15 @@ const bottomItems = [
 ] as const;
 
 function BottomNav() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
+
   return (
     <nav
       className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink/10 bg-paper/95 backdrop-blur-md sm:hidden"
       aria-label="Mobile primary"
     >
-      <div className="mx-auto grid max-w-md grid-cols-4 items-end px-2 pb-1 pt-2">
+      <div className="mx-auto grid max-w-md grid-cols-5 items-end px-2 pb-1 pt-2">
         {bottomItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -191,6 +203,17 @@ function BottomNav() {
             </NavLink>
           );
         })}
+        <button
+          type="button"
+          className="flex flex-col items-center gap-1 rounded-xl px-1 py-1 text-[10px] font-semibold transition-colors text-ink-soft"
+          onClick={() => setTheme(isDark ? 'light' : 'dark')}
+          aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+        >
+          <span className="grid place-items-center size-8 rounded-lg border-transparent">
+            {isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
+          </span>
+          <span className="text-[9px]">Theme</span>
+        </button>
       </div>
     </nav>
   );
@@ -198,39 +221,40 @@ function BottomNav() {
 
 function SiteFooter() {
   return (
-    <footer className="mt-auto border-t-2 border-ink bg-ink text-paper">
+    <footer className="mt-auto border-t-2 border-ink bg-footer text-footer-ink">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
-            <Logo className="border-paper/60" />
+            <Logo className="border-footer-ink/60" />
             <span className="font-display text-lg font-bold tracking-tight">CivicSnap</span>
           </div>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-paper/60">
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-footer-ink/60">
             Turning everyday smartphones into smart civic infrastructure sensors. Snap it,
             triage it, deduplicate it, and track the fix with photo evidence.
           </p>
-          <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/60">
+          <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-footer-ink/60">
             Employers Meet 2026 · Coimbatore
           </p>
+          <InstallAppButton className="mt-4 border-footer-ink/30 bg-transparent text-footer-ink hover:bg-footer-ink/10" />
         </div>
 
         <div>
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/60">
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-footer-ink/60">
             Product
           </h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
-              <Link to="/report" className="text-paper/80 hover:text-amber">
+              <Link to="/report" className="text-footer-ink/80 hover:text-amber">
                 Report an issue
               </Link>
             </li>
             <li>
-              <Link to="/feed" className="text-paper/80 hover:text-amber">
+              <Link to="/feed" className="text-footer-ink/80 hover:text-amber">
                 Public feed
               </Link>
             </li>
             <li>
-              <Link to="/admin" className="text-paper/80 hover:text-amber">
+              <Link to="/admin" className="text-footer-ink/80 hover:text-amber">
                 Reviewer console
               </Link>
             </li>
@@ -238,10 +262,10 @@ function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/60">
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-footer-ink/60">
             Honest engineering
           </h2>
-          <ul className="mt-3 space-y-2 text-sm text-paper/60">
+          <ul className="mt-3 space-y-2 text-sm text-footer-ink/60">
             <li>AI draft is preliminary, never final.</li>
             <li>GPS fallback: drag the pin.</li>
             <li>Map data © OpenStreetMap contributors.</li>
@@ -258,8 +282,8 @@ function SiteFooter() {
         </div>
       </div>
       {isDemoMode ? (
-        <div className="border-t border-paper/10">
-          <p className="mx-auto max-w-6xl px-4 py-3 text-[11px] text-paper/60">
+        <div className="border-t border-footer-ink/10">
+          <p className="mx-auto max-w-6xl px-4 py-3 text-[11px] text-footer-ink/60">
             Demo build: all data is stored in this browser only. No reports are sent to any
             municipality.
           </p>
@@ -319,6 +343,7 @@ export function AppShell() {
         Skip to content
       </a>
       <DemoBanner />
+      <OfflineBanner />
       <SiteHeader />
       <main id="main" className="flex-1 pb-28 sm:pb-10">
         <Outlet />
