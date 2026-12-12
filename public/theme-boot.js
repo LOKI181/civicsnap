@@ -9,7 +9,7 @@
     var resolved = stored === 'light' || stored === 'dark' ? stored : system;
     document.documentElement.setAttribute('data-theme', resolved);
     document.documentElement.style.colorScheme = resolved;
-  } catch (error) {
+  } catch {
     /* localStorage can be blocked; the CSS default (light) still renders. */
   }
 })();

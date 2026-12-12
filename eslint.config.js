@@ -12,6 +12,9 @@ export default tseslint.config(
       'playwright-report',
       'test-results',
       'node_modules',
+      // Static assets, including the hand-written theme boot and the
+      // generated service worker, are not application TypeScript.
+      'public',
       '*.config.js',
     ],
   },
